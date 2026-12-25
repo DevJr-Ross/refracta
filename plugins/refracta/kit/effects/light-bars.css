@@ -1,0 +1,6 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .rf-bars { display: grid; height: 24rem; background: var(--rf-night); }
+  .rf-bars-poster { display: grid; grid-template-columns: repeat(9, 1fr); align-items: end; height: 100%; }
+  .rf-bars-poster span { height: calc(var(--h) * 92%); background: linear-gradient(90deg, rgb(255 255 255 / 0.14), transparent 6%, transparent 80%, rgb(0 0 0 / 0.3)), linear-gradient(var(--rf-night), var(--rf-accent) 44%, var(--rf-glow) 72%, var(--rf-shine)); }
+}

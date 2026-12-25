@@ -1,0 +1,13 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .rf-globe { height: min(82svh, 46rem); touch-action: pan-y; cursor: grab; user-select: none; transition: opacity 320ms ease-out;
+    mask: linear-gradient(90deg, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent), linear-gradient(transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent); mask-composite: intersect; }
+  .rf-globe:active { cursor: grabbing; }
+  .rf-globe[data-idle] { opacity: 0; pointer-events: none; }
+  .rf-globe-root { min-width: 0; }
+  .rf-globe { display: none; }
+  @media (width >= 64rem) {
+    .rf-globe { display: block; }
+    .rf-globe-root[data-globe] > .rf-globe-fallback { display: none; }
+  }
+}

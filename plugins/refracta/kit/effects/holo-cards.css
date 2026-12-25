@@ -1,0 +1,21 @@
+@layer theme, base, components, utilities;
+/* Keep text in the lowest 190 px of each card: that is where the film stays quiet. */
+@layer components {
+  .rf-holo { position: relative; margin-top: 3rem; }
+  .rf-holo-foil { position: absolute; inset: -2.5rem calc(var(--rf-gutter) * -1); pointer-events: none; }
+  .rf-holo-grid { position: relative; display: grid; gap: 1.5rem; }
+  @media (width >= 44rem) { .rf-holo-grid { grid-template-columns: 1fr 1fr; } }
+  .rf-holo-card {
+    --light: 0.5; position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(18rem, 24vw, 22rem); padding: clamp(1.25rem, 2.2vw, 2rem); border-radius: 1.5rem; color: var(--rf-paper);
+    background:
+      /* Measured from the bottom, where the text is, so it suits any card height. */
+      linear-gradient(to top, rgb(3 3 5 / 0.93) 11.5rem, transparent 16rem),
+      linear-gradient(115deg, transparent calc(var(--light) * 100% - 42%), color-mix(in srgb, var(--rf-accent) 75%, transparent) calc(var(--light) * 100% - 18%), color-mix(in srgb, var(--rf-glow) 80%, transparent) calc(var(--light) * 100%), color-mix(in srgb, var(--rf-shine) 65%, transparent) calc(var(--light) * 100% + 7%), color-mix(in srgb, var(--rf-accent) 50%, transparent) calc(var(--light) * 100% + 24%), transparent calc(var(--light) * 100% + 46%)),
+      repeating-radial-gradient(circle at 82% 24%, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 7px) #060608;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
+  }
+  .rf-holo:has([data-drawn]) .rf-holo-card { background: none; box-shadow: none; }
+  /* Swapped at once: half way through a fade, white text sat on light grey. */
+  .rf-holo-foil * { transition: none !important; }
+  @media (prefers-contrast: more) { .rf-holo .rf-holo-card { background: var(--rf-ink) !important; } .rf-holo-foil { display: none; } }
+}

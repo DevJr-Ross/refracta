@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@import "../refracta/styles/refracta.css";
+@import "../refracta/styles/tailwind.css";
+@import "../refracta/transitions/view-transitions.css";
+
+:root { --rf-font-sans: var(--font-title), system-ui, sans-serif; --rf-font-mono: var(--font-label), ui-monospace, monospace; }
+#rising, #grid, #holo { overflow-x: clip; }

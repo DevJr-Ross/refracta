@@ -1,0 +1,14 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .rf-sheet { position: fixed; inset: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: auto; flex-direction: column; background: var(--rf-gray-900); color: var(--rf-paper); }
+  .rf-sheet[open] { display: flex; animation: rf-appear 260ms ease-out; }
+  .rf-sheet::backdrop { background: rgb(0 0 0 / 0.6); }
+  .rf-sheet .rf-muted { color: var(--rf-gray-400); }
+  .rf-sheet-head, .rf-sheet-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.375rem 1.25rem; }
+  .rf-sheet-head > p { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rf-sheet-head > button { min-height: var(--rf-target); font-weight: 500; }
+  .rf-sheet-foot { justify-content: center; padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+  .rf-sheet-page { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+  @media (width >= 48rem) { .rf-sheet { width: min(92vw, 60rem); height: min(92dvh, 70rem); border-radius: 1.25rem; } }
+  @keyframes rf-appear { from { opacity: 0; transform: scale(0.97); } }
+}

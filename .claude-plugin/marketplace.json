@@ -1,0 +1,8 @@
+{
+  "name": "refracta",
+  "description": "The Refracta design system for Claude Code",
+  "owner": { "name": "Rosaltino Sampaio (DevJr Ross)" },
+  "plugins": [
+    { "name": "refracta", "source": "./plugins/refracta", "description": "Glass, motion and light for the web: ten skills, tokens, React components and WebGPU effects with a fallback for each." }
+  ]
+}

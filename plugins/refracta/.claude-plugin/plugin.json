@@ -1,0 +1,11 @@
+{
+  "name": "refracta",
+  "displayName": "Refracta",
+  "version": "1.0.0",
+  "description": "A design system of glass, motion and light for the web: ten skills, tokens, React components and WebGPU effects with a fallback for each.",
+  "author": { "name": "Rosaltino Sampaio (DevJr Ross)" },
+  "homepage": "https://github.com/DevJr-Ross/refracta",
+  "repository": "https://github.com/DevJr-Ross/refracta",
+  "license": "MIT",
+  "keywords": ["design-system", "glassmorphism", "liquid-glass", "webgpu", "animation", "react"]
+}

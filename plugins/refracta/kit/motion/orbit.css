@@ -1,0 +1,11 @@
+@layer theme, base, components, utilities;
+/* isolate: the depth of each word only counts inside the orbit, never above your navigation. */
+@layer components {
+  .rf-orbit { position: relative; isolation: isolate; aspect-ratio: 1; width: min(100%, 38rem); margin-inline: auto; font-family: var(--font-mono); touch-action: pan-y; user-select: none; cursor: grab; container-type: inline-size; }
+  .rf-orbit:active { cursor: grabbing; }
+  /* The clamp keeps long words inside the orbit. */
+  .rf-orbit > span { display: inline-flex; align-items: center; gap: 0.5em; position: absolute; left: 50%; top: 50%; white-space: nowrap; font-size: clamp(0.8125rem, 3.6cqi, 1.375rem); transform: translate(-50%, -50%) translate(clamp(-51cqi + 50% * var(--s), var(--x) * var(--reach, 32cqi), 51cqi - 50% * var(--s)), calc(var(--y) * 44cqi)) scale(var(--s)); transition: opacity 250ms; }
+  /* Own layers only while turning: dozens at rest weighed on the first paint. */
+  .rf-orbit[data-orbit="active"] > span { will-change: transform, opacity; }
+  @media (width >= 48rem) { .rf-orbit { --reach: 37cqi; } }
+}

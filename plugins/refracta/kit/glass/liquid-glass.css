@@ -1,0 +1,22 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .rf-liquid { position: relative; isolation: isolate; padding: var(--rf-section) var(--rf-gutter); }
+  /* The sky is pinned to the screen under the grid, so the canvas is never larger than the screen. */
+  .rf-liquid-sky { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .rf-liquid-sky > * { position: sticky; top: 0; height: 100svh; max-height: 100%; }
+  .rf-liquid-glow { position: absolute; inset: 0; background: radial-gradient(60vw 70svh at 20% 30%, color-mix(in srgb, var(--rf-accent) 26%, transparent), transparent 70%), radial-gradient(50vw 60svh at 82% 72%, color-mix(in srgb, var(--rf-glow) 9%, transparent), transparent 70%); }
+  /* The light is born and dies with the section, with no cut line. */
+  .rf-liquid::before, .rf-liquid::after { content: ""; position: absolute; inset-inline: 0; height: 6rem; z-index: -1; pointer-events: none; }
+  .rf-liquid::before { top: 0; background: linear-gradient(var(--rf-night), transparent); }
+  .rf-liquid::after { bottom: 0; background: linear-gradient(transparent, var(--rf-night)); }
+  .rf-liquid-grid { position: relative; display: grid; gap: 1.5rem; }
+  @media (width >= 44rem) { .rf-liquid-grid { grid-template-columns: 1fr 1fr; } }
+  @media (width >= 69rem) { .rf-liquid-grid { grid-template-columns: repeat(3, 1fr); } }
+  /* No backdrop-filter: behind the card there is only soft light, where blur cannot be seen but still costs. */
+  .rf-liquid-card { position: relative; min-width: 0; padding: 0.75rem; border-radius: var(--rf-radius-card); background: var(--rf-frost-tint); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.32), inset 0 0 0 1px rgb(255 255 255 / 0.12), 0 12px 40px rgb(0 0 0 / 0.35); }
+  /* At level A the glass is drawn on the canvas, and the CSS glass steps aside. */
+  .rf-liquid:has([data-drawn]) .rf-liquid-card { background: none; box-shadow: none; }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .rf-liquid.rf-liquid .rf-liquid-card { background: var(--rf-gray-900); box-shadow: inset 0 0 0 1px var(--rf-gray-400); }
+  }
+}

@@ -1,0 +1,17 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .rf-ring { position: relative; aspect-ratio: 16 / 10; max-height: 34rem; width: 100%; perspective: 70rem; overflow-x: clip; touch-action: pan-y; user-select: none; cursor: grab; }
+  .rf-ring:active { cursor: grabbing; }
+  .rf-ring:has([data-phone]) { aspect-ratio: auto; height: clamp(22rem, 62svh, 34rem); }
+  .rf-ring > li { position: absolute; left: 50%; top: 50%; width: min(34rem, 74%); transform: translate(-50%, -50%); }
+  .rf-ring > li[data-phone] { width: calc(clamp(22rem, 62svh, 34rem) * 0.58); max-width: 62%; }
+  .rf-ring button { display: block; width: 100%; border-radius: 1rem; overflow: hidden; cursor: pointer; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14); }
+  .rf-ring button:focus-visible { border-radius: 1rem; box-shadow: 0 0 0 7px var(--rf-accent); }
+  .rf-ring img { display: block; width: 100%; height: auto; }
+  .rf-ring-controls { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 1rem; }
+  /* Still: a plain row. */
+  html[data-still] .rf-ring { display: flex; gap: 1rem; height: auto; max-height: none; aspect-ratio: auto; overflow-x: auto; perspective: none; cursor: default; touch-action: auto; padding: 0.5rem; scrollbar-width: thin; }
+  html[data-still] .rf-ring > li { position: static; flex: none; transform: none; width: min(26rem, 74%); }
+  html[data-still] .rf-ring > li[data-phone] { width: 14rem; }
+  .rf-ring-name { min-width: 10rem; text-align: center; }
+}

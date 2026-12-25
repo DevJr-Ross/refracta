@@ -1,0 +1,21 @@
+/* Optional bridge: Tailwind 4 utilities (bg-paper, text-ink, text-hero, p-gutter…) fed by the Refracta tokens. */
+@theme inline {
+  --color-paper: var(--rf-paper);
+  --color-ink: var(--rf-ink);
+  --color-night: var(--rf-night);
+  --color-accent: var(--rf-accent);
+  --color-glow: var(--rf-glow);
+  --color-shine: var(--rf-shine);
+  --font-sans: var(--rf-font-sans);
+  --font-mono: var(--rf-font-mono);
+  --text-hero: var(--rf-text-hero);
+  --text-hero--line-height: 0.98;
+  --text-hero--letter-spacing: -0.035em;
+  --text-title: var(--rf-text-title);
+  --text-title--line-height: 1.04;
+  --text-title--letter-spacing: -0.025em;
+  --text-lead: var(--rf-text-lead);
+  --text-lead--line-height: 1.35;
+  --spacing-gutter: var(--rf-gutter);
+  --spacing-section: var(--rf-section);
+}

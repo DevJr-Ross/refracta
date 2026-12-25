@@ -1,0 +1,47 @@
+@layer theme, base, components, utilities;
+
+@layer base {
+  /* Works with or without Tailwind's reset. Zero specificity: anything you write wins. */
+  :where([class*="rf-"], [class*="rf-"] *, [class*="rf-"]::before, [class*="rf-"]::after) { box-sizing: border-box; }
+  :where(button[class*="rf-"], [class*="rf-"] button) { border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  :where(a[class*="rf-"]) { color: inherit; text-decoration: none; }
+  :where(ul, ol):where([class*="rf-"], [class*="rf-"] *) { list-style: none; margin: 0; padding: 0; }
+  :where([class*="rf-"]) :where(p, h2, h3, figure, blockquote, dl, dd) { margin: 0; }
+  :where([class*="rf-"]) :where(img, picture, video, canvas) { display: block; max-width: 100%; }
+  :where([class*="rf-"]) :where(input, textarea) { border: 0; background: none; color: inherit; font: inherit; }
+  :where(dialog[class*="rf-"], [popover][class*="rf-"]) { border: 0; padding: 0; }
+
+  /* Two rings: a single dark accent falls below 3:1 on black. */
+  :focus-visible { outline: 2px solid var(--rf-paper); outline-offset: 2px; box-shadow: 0 0 0 7px var(--rf-accent); }
+}
+
+@layer components {
+  .rf-page { background: var(--rf-paper); color: var(--rf-ink); font-family: var(--rf-font-sans); -webkit-font-smoothing: antialiased; }
+  .rf-dark { background: var(--rf-night); color: var(--rf-paper); }
+  .rf-section { padding: var(--rf-section) var(--rf-gutter); }
+  .rf-label { font-family: var(--rf-font-mono); font-size: 0.875rem; line-height: 1.45; }
+  .rf-muted { color: var(--rf-gray-600); }
+  .rf-dark .rf-muted { color: var(--rf-gray-400); }
+  .rf-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+  .rf-link:hover { text-decoration-thickness: 2px; }
+  .rf-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Photos rest in grey and gain colour when someone looks at them. */
+  .rf-photo { overflow: hidden; background: var(--rf-gray-100); border-radius: var(--rf-radius-photo); }
+  .rf-dark .rf-photo { background: var(--rf-gray-900); }
+  .rf-photo img { width: 100%; height: auto; filter: grayscale(1); transition: filter 400ms ease-out; }
+  .rf-photo:hover img, a:focus-visible .rf-photo img { filter: none; }
+  @media (hover: none) { .rf-photo img { filter: none; } }
+
+  /* Round icon button shared by every previous/next control. */
+  .rf-step { display: grid; place-items: center; width: var(--rf-target); height: var(--rf-target); border: 1px solid var(--rf-gray-400); border-radius: 999px; transition: scale var(--rf-press) ease-out; }
+  .rf-dark .rf-step { border-color: var(--rf-gray-600); }
+  .rf-step:active { scale: 0.96; }
+  .rf-step[aria-disabled="true"] { opacity: 0.4; cursor: default; }
+}
+
+/* "Pause motion", and reduced motion in the system, stop everything written in CSS. */
+html[data-still] *, html[data-still] *::before, html[data-still] *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

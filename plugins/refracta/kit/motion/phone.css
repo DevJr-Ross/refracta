@@ -1,0 +1,59 @@
+@layer theme, base, components, utilities;
+/* The folding phone. --v: 0 closed, 1 open. Open by default. */
+@layer components {
+  .rf-phone-frame { display: flex; flex-direction: column; gap: 1.5rem; padding: 6rem var(--rf-gutter) 4rem; }
+  .rf-phone-space { display: grid; place-items: center; perspective: 1800px; }
+  .rf-phone {
+    --v: 1; --shut: calc(1 - var(--v));
+    display: grid; grid-auto-rows: 1fr; width: min(100%, 24rem); transform-style: preserve-3d;
+  }
+  .rf-phone[data-moving] { cursor: grab; touch-action: pan-y; user-select: none; }
+  /* The box is always as wide as the open device: only the halves take the pointer, not the empty space beside them. */
+  .rf-phone { pointer-events: none; }
+  .rf-phone-half { pointer-events: auto; }
+  .rf-phone-half { position: relative; min-width: 0; min-height: 20rem; border: 0.5rem solid var(--rf-ink); background: var(--rf-ink); }
+  .rf-phone-half .rf-photo { height: 100%; border-radius: 0; }
+  .rf-phone-half .rf-photo img { height: 100%; object-fit: cover; object-position: 50% 20%; pointer-events: none; }
+  .rf-phone-base { border-radius: 2rem 2rem calc(var(--shut) * 2rem) calc(var(--shut) * 2rem); border-bottom-width: 0; overflow: hidden; }
+  /* Shadow of the cover on the lower screen while it opens. */
+  .rf-phone-base::after { content: ""; position: absolute; inset: 0; background: #000; opacity: calc(var(--shut) * 0.55); pointer-events: none; }
+  .rf-phone-lid {
+    border: 0; background: none; transform-style: preserve-3d; transform-origin: top;
+    /* The nudge in z keeps the halves from fighting for the same plane when closed. */
+    transform: translateZ(calc(var(--shut) * 2px)) rotateX(calc(var(--shut) * 180deg));
+  }
+  .rf-phone-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; border: 0.5rem solid var(--rf-ink); }
+  .rf-phone-story {
+    height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 1rem; padding: 1.75rem 1.5rem;
+    background: linear-gradient(rgb(0 0 0 / calc(0.05 + var(--shut) * 0.5)), rgb(0 0 0 / 0) 3rem) var(--rf-paper);
+    border-top-width: 0; border-radius: 0 0 2rem 2rem; font-size: 1.0625rem; line-height: 1.5;
+  }
+  .rf-phone-cover { position: absolute; inset: 0; transform: rotateX(180deg); border-radius: 2rem; background: #4a4a4a; visibility: hidden; }
+  .rf-phone[data-moving] .rf-phone-cover { visibility: visible; }
+  /* The picture sits lower so the clock does not land on a face. */
+  .rf-phone-cover .rf-photo { position: absolute; inset: 19% 0 -8%; height: auto; background: none; mask: linear-gradient(transparent, #000 22%); }
+  .rf-phone-lock { position: absolute; inset: 0; padding: 1.75rem 1rem; text-align: center; color: var(--rf-paper); background: linear-gradient(rgb(0 0 0 / 0.35), rgb(0 0 0 / 0) 50%); }
+  @media (width >= 48rem) {
+    .rf-phone { --h: clamp(24rem, 64svh, 42rem); grid-auto-rows: auto; grid-template-columns: 1fr 1fr; width: calc(var(--h) * 1.5); max-width: 100%; height: var(--h); transform: translateX(calc(var(--shut) * -25%)); }
+    .rf-phone-half { min-height: 0; }
+    .rf-phone-base { order: 2; border-radius: calc(var(--shut) * 2rem) 2rem 2rem calc(var(--shut) * 2rem); border-width: 0.5rem 0.5rem 0.5rem 0; }
+    .rf-phone-lid { order: 1; transform-origin: right; transform: translateZ(calc(var(--shut) * 2px)) rotateY(calc(var(--shut) * 180deg)); }
+    .rf-phone-story { border-width: 0.5rem 0 0.5rem 0.5rem; border-radius: 2rem 0 0 2rem; padding: calc(var(--h) * 0.055); gap: 0.75em; font-size: clamp(0.9375rem, calc(var(--h) * 0.037), 1.375rem); line-height: 1.45; background: linear-gradient(270deg, rgb(0 0 0 / calc(0.05 + var(--shut) * 0.5)), rgb(0 0 0 / 0) 3rem) var(--rf-paper); }
+    .rf-phone-cover { transform: rotateY(180deg); }
+  }
+  /* Holds the screen while the phone opens, at any size. Decided in CSS so nothing jumps.
+     If the open device does not fit, the whole set rises with the fold (--over) and the text always ends in view. */
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .rf-phone-track { height: 250svh; }
+    .rf-phone-stage { position: sticky; top: 0; height: 100svh; padding: 0; display: block; }
+    .rf-phone-frame { min-height: 100svh; padding: 1.5rem var(--rf-gutter) 6rem; gap: 1rem; transform: translateY(calc(var(--open, 1) * var(--over, 0px) * -1)); }
+    /* The set moves down as it closes; the button moves up by the same amount, so it stays in view and inside the section. */
+    .rf-phone-frame > .rf-phone-button { transform: translateY(calc((1 - var(--open, 1)) * var(--lift, 0px) * -1)); }
+    @media (width >= 48rem) {
+      .rf-phone-frame { padding: 5.5rem var(--rf-gutter) 1.5rem; }
+      .rf-phone-space { flex: 1; }
+    }
+  }
+  .rf-phone-button { align-self: center; }
+  .rf-phone-frame { overflow-x: clip; }
+}

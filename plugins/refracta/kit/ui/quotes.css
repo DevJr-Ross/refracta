@@ -1,0 +1,33 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .rf-quotes-track { display: grid; gap: 4rem; }
+  .rf-quotes blockquote { max-width: 44ch; font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem); line-height: 1.45; letter-spacing: -0.01em; text-wrap: pretty; }
+  .rf-quotes-controls { display: none; }
+  @media (scripting: enabled) {
+    .rf-quotes-track { position: relative; display: flex; gap: 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .rf-quotes-track::-webkit-scrollbar { display: none; }
+    .rf-quotes-track { margin-inline: -0.5rem; }
+    .rf-quotes-track > li { flex: 0 0 100%; min-width: 0; padding: 0.5rem; scroll-snap-align: start; scroll-snap-stop: always; }
+    .rf-quotes-controls { display: flex; align-items: center; gap: 0.5rem; margin-top: 1.25rem; }
+    /* Only during the entrance: then it is running text again, to copy and to hear. */
+    [data-words="wait"] .rf-word, [data-words="enter"] .rf-word { display: inline-block; }
+    /* 200 ms of stagger in total, whatever the length, plus 380 ms per word. */
+    [data-words="wait"] .rf-word { opacity: 0; }
+    [data-words="enter"] .rf-word { animation: rf-word 380ms var(--rf-spring) calc(var(--i) / var(--count) * 200ms) both; }
+    html[data-still] .rf-word { opacity: 1; }
+  }
+  .rf-quote-marks { display: flex; gap: 0.375rem; margin-inline: 0.75rem 0.25rem; }
+  .rf-quote-marks i { position: relative; width: 1.75rem; height: 3px; border-radius: 3px; overflow: hidden; background: var(--rf-gray-200); }
+  .rf-quote-marks i[data-on] { background: var(--rf-gray-400); }
+  .rf-quote-marks i[data-on]::after { content: ""; position: absolute; inset: 0; background: var(--rf-ink); transform-origin: left; }
+  /* The bar is the clock: stopped, it keeps the time already spent. */
+  [data-auto] .rf-quote-marks i[data-on]::after { animation: rf-fill var(--time) linear both paused; }
+  [data-running] .rf-quote-marks i[data-on]::after { animation-play-state: running; }
+  @keyframes rf-fill { from { transform: scaleX(0); } }
+  @keyframes rf-word { from { opacity: 0; transform: translateY(0.45em); } }
+  .rf-quotes figcaption { display: grid; justify-items: start; margin-top: 1.25rem; }
+  .rf-quotes figcaption .rf-link { display: inline-flex; align-items: center; min-height: var(--rf-target); }
+  .rf-quote-example { display: inline-block; margin-bottom: 1rem !important; padding: 0.25rem 0.75rem; background: var(--rf-ink); color: var(--rf-paper); }
+  .rf-quote-stop { border-color: transparent !important; }
+  @media print { .rf-word { opacity: 1 !important; } }
+}

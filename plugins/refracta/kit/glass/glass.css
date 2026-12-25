@@ -1,0 +1,56 @@
+/*
+ * Glass in plain CSS. Works in any project with tokens.css: <div class="rf-glass">…</div>
+ * Layers, from safest to richest: a solid that can be read, then blur, then refraction (added by the
+ * Glass component on Chromium). Attributes: data-material="glass | frost", data-tone="light | dark".
+ */
+@layer theme, base, components, utilities;
+@layer components {
+  .rf-glass {
+    --glass-solid: var(--rf-paper);
+    --glass-tint: var(--rf-glass-tint-light);
+    --glass-edge: var(--rf-glass-edge-light);
+    position: relative;
+    color: var(--rf-ink);
+    background: var(--glass-solid);
+    border-radius: 999px;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1), 0 8px 32px rgb(0 0 0 / 0.12);
+  }
+  .rf-glass[data-tone="dark"] {
+    --glass-solid: var(--rf-gray-900);
+    --glass-tint: var(--rf-glass-tint-dark);
+    --glass-edge: var(--rf-glass-edge-dark);
+    color: var(--rf-paper);
+  }
+  .rf-glass[data-material="frost"] {
+    --glass-solid: var(--rf-gray-900);
+    --glass-tint: var(--rf-frost-tint);
+    --glass-edge: rgb(255 255 255 / 0.32);
+    color: var(--rf-paper);
+    border-radius: var(--rf-radius-card);
+  }
+  /* Frost over a light picture: dark ink on a whiter veil. */
+  .rf-glass[data-material="frost"][data-tone="light"] { --glass-solid: var(--rf-paper); --glass-tint: var(--rf-frost-tint-light, rgb(255 255 255 / 0.55)); --glass-edge: var(--rf-glass-edge-light); color: var(--rf-ink); }
+
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .rf-glass {
+      background: var(--glass-tint);
+      -webkit-backdrop-filter: blur(var(--rf-glass-blur)) saturate(var(--rf-glass-saturate));
+      backdrop-filter: blur(var(--rf-glass-blur)) saturate(var(--rf-glass-saturate));
+      box-shadow: inset 0 1px 0 var(--glass-edge), inset 0 0 0 1px rgb(255 255 255 / 0.2), 0 0 0 1px rgb(0 0 0 / 0.08), 0 8px 32px rgb(0 0 0 / 0.12);
+    }
+    .rf-glass[data-material="frost"] {
+      -webkit-backdrop-filter: blur(var(--rf-frost-blur)) saturate(var(--rf-glass-saturate));
+      backdrop-filter: blur(var(--rf-frost-blur)) saturate(var(--rf-glass-saturate));
+      box-shadow: inset 0 1px 0 var(--glass-edge), inset 0 0 0 1px rgb(255 255 255 / 0.12), 0 12px 40px rgb(0 0 0 / 0.35);
+    }
+    /* Until the first gesture, no blur: it is the most expensive piece at load. */
+    .rf-glass[data-waiting] { background: color-mix(in srgb, var(--glass-solid) 94%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .rf-glass[data-refraction] { --glass-tint: var(--rf-liquid-tint-light); backdrop-filter: blur(var(--rf-liquid-blur)) var(--rf-glass-refraction) saturate(1.4); }
+    .rf-glass[data-refraction][data-tone="dark"] { --glass-tint: var(--rf-liquid-tint-dark); }
+  }
+
+  /* People who asked for less transparency, or more contrast, get the solid. */
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .rf-glass.rf-glass { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 0 0 1px currentColor; }
+  }
+}

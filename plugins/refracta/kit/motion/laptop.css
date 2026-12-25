@@ -1,0 +1,34 @@
+@layer theme, base, components, utilities;
+/* The laptop. --v: 0 closed, 1 open. Open by default. */
+@layer components {
+  .rf-laptop-stage { display: grid; gap: 1.5rem; align-content: center; padding: 6rem var(--rf-gutter) 3rem; }
+  .rf-laptop-text { display: flex; flex-direction: column; min-width: 0; }
+  .rf-laptop-text :is(h1, h2) { font-weight: 600; font-size: clamp(2.25rem, 1.3rem + 3.6vw, 5rem); line-height: 1; letter-spacing: -0.03em; overflow-wrap: anywhere; }
+  .rf-laptop-space { display: grid; place-items: center; min-width: 0; }
+  .rf-laptop { --v: 1; --shut: calc(1 - var(--v)); --w: min(100cqw, (100svh - 30rem) / 0.92); width: 100%; container-type: inline-size; }
+  .rf-laptop-body { position: relative; width: var(--w); height: calc(var(--w) * 0.91); margin-inline: auto; perspective: calc(var(--w) * 2.6); perspective-origin: 50% 20%; transform: translateY(calc(var(--shut) * var(--w) * -0.2)); }
+  .rf-laptop-lid { position: absolute; left: 7%; top: 0; width: 86%; height: calc(var(--w) * 0.55); transform-style: preserve-3d; transform-origin: bottom; transform: rotateX(calc(3deg - var(--shut) * 112deg)); }
+  .rf-laptop-face { position: absolute; inset: 0; overflow: hidden; border-radius: calc(var(--w) * 0.018) calc(var(--w) * 0.018) 0 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .rf-laptop-screen { border: calc(var(--w) * 0.011) solid var(--rf-ink); border-bottom-width: calc(var(--w) * 0.02); background: var(--rf-ink); }
+  .rf-laptop-screen .rf-photo { height: 100%; border-radius: calc(var(--w) * 0.006); }
+  .rf-laptop-screen .rf-photo img { height: 100%; object-fit: cover; object-position: top; filter: none; }
+  .rf-laptop-screen::after { content: ""; position: absolute; inset: 0; background: #000; opacity: calc(var(--shut) * 0.8); pointer-events: none; }
+  .rf-laptop-shell { transform: rotateX(180deg); background: linear-gradient(160deg, #f2f2f2, #b9b9b9 55%, #d6d6d6); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6); }
+  .rf-laptop-base { position: absolute; left: 7%; top: calc(var(--w) * 0.55); width: 86%; height: calc(var(--w) * 0.56); transform-style: preserve-3d; transform-origin: top; transform: rotateX(70deg); border-radius: 0 0 calc(var(--w) * 0.012) calc(var(--w) * 0.012); background: linear-gradient(#a8a8a8, #dcdcdc 12%, #ececec); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.7), 0 calc(var(--w) * 0.03) calc(var(--w) * 0.09) rgb(0 0 0 / 0.35); }
+  .rf-laptop-keys { position: absolute; inset: 9% 6% 44%; border-radius: calc(var(--w) * 0.008); background: linear-gradient(90deg, #e4e4e4 8%, transparent 8%) 0 0 / 7.142% 100%, linear-gradient(#e4e4e4 12%, #1c1c1c 12%) 0 0 / 100% 20%; }
+  .rf-laptop-pad { position: absolute; inset: 61% 33% 6%; border-radius: calc(var(--w) * 0.01); background: #e2e2e2; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
+  .rf-laptop-edge { position: absolute; inset: 100% calc(var(--w) * 0.006) auto; height: calc(var(--w) * 0.016); transform-origin: top; transform: rotateX(-88deg); background: linear-gradient(#d2d2d2, #8a8a8a); border-radius: 0 0 calc(var(--w) * 0.02) calc(var(--w) * 0.02); }
+  @media (width >= 48rem) and (aspect-ratio >= 1) {
+    .rf-laptop-stage { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 3rem; align-items: center; min-height: 100svh; }
+    .rf-laptop { --w: min(100cqw, (100svh - 7.5rem) / 0.92); }
+  }
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    /* Closed from the first paint: open, it jumped when JavaScript arrived. */
+    .rf-laptop { --v: 0; }
+    .rf-laptop-track { height: 210svh; }
+    .rf-laptop-stage { position: sticky; top: 0; height: 100svh; overflow-x: clip; padding-block: 5rem 6rem; }
+    @media (width >= 48rem) { .rf-laptop-stage { padding-block: 5.5rem 2rem; } }
+    html[data-still] .rf-laptop-track { height: auto; }
+    html[data-still] .rf-laptop-stage { position: static; height: auto; }
+  }
+}

@@ -1,0 +1,40 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .rf-hero { position: relative; display: grid; place-items: center; min-height: 100svh; overflow: hidden; isolation: isolate; }
+  .rf-hero-rows { cursor: grab; touch-action: pan-y; user-select: none; }
+  .rf-hero-rows:active { cursor: grabbing; }
+  .rf-hero-text {
+    position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
+    max-width: min(60rem, 100vw); padding: 5rem var(--rf-gutter);
+  }
+  /* A soft panel: opaque behind the text, dissolving outwards. */
+  .rf-hero-text::before {
+    content: ""; position: absolute; inset: 1rem -3rem; pointer-events: none;
+    /* Gradients instead of blur or shadow, which delayed the first paint. */
+    background: color-mix(in srgb, var(--rf-paper) 95%, transparent);
+    mask: linear-gradient(90deg, transparent, #000 4rem, #000 calc(100% - 4rem), transparent), linear-gradient(transparent, #000 3.75rem, #000 calc(100% - 7rem), transparent);
+    mask-composite: intersect;
+  }
+  .rf-hero-text > h1, .rf-hero-text > p { position: relative; }
+  /* Only text and links take the pointer; around them you grab the rows. */
+  .rf-hero-text { pointer-events: none; }
+  .rf-hero-text > * { pointer-events: auto; }
+  .rf-hero-text > div { pointer-events: none; }
+  .rf-hero-text > div > * { pointer-events: auto; }
+  /* Entrance: the pictures move back in a wave and only then the text appears. If JavaScript fails, everything shows by itself. */
+  .rf-hero-text::before { opacity: var(--panel, 1); }
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .rf-hero:not([data-intro="done"]) .rf-hero-text > *, .rf-hero:not([data-intro="done"], [data-intro="poster"]) .rf-marquee-poster { opacity: 0; animation: rf-hero-safe 400ms 4.5s forwards; }
+    .rf-hero:not([data-intro="done"]) { --panel: 0; }
+    html[data-still] .rf-hero .rf-hero-text > *, html[data-still] .rf-hero .rf-marquee-poster { opacity: 1; }
+    html[data-still] .rf-hero { --panel: 1; }
+  }
+  @keyframes rf-hero-safe { to { opacity: 1; } }
+  .rf-hero-text :where(h1) { margin: 0; font-weight: 600; text-wrap: balance; max-width: 15ch; font-size: clamp(2.75rem, 1.4rem + 5.4vw, 6.5rem); line-height: 0.98; letter-spacing: -0.035em; }
+  .rf-hero-rows { position: absolute; inset: 0; container-type: size; }
+  /* The same rows as the shader at rest, so the canvas takes over without a jump. */
+  .rf-marquee-poster { --u: calc(36cqh / 196); position: absolute; inset: 0; overflow: hidden; mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+  .rf-marquee-poster > div { position: absolute; left: 50%; top: calc(50cqh + (var(--row) - 1.5) * 196 * var(--u) + 8 * var(--u)); display: flex; gap: calc(16 * var(--u)); transform: translateX(calc(-50% + var(--shift) * 256 * var(--u))); }
+  .rf-marquee-poster img { flex: none; width: calc(240 * var(--u)); max-width: none; height: calc(180 * var(--u)); object-fit: cover; border-radius: calc(14 * var(--u)); }
+  .rf-marquee-poster[data-mono] img { filter: grayscale(1); }
+}

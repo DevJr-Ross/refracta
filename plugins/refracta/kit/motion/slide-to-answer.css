@@ -1,0 +1,35 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .rf-call { display: grid; justify-items: center; }
+  .rf-call .rf-phone-space { width: 100%; }
+  .rf-call .rf-phone { --v: 1; }
+  @media (width < 48rem) { .rf-call .rf-phone { grid-auto-rows: 22rem; width: min(100%, 19rem); } }
+  .rf-call .rf-phone-half, .rf-call .rf-phone-face { border-color: #2b2b2b; }
+  .rf-call .rf-phone-half { background: #101010; }
+  .rf-call .rf-phone-lid { background: none; }
+  .rf-call .rf-phone-story { padding: 0; background: var(--rf-gray-900); }
+  .rf-call .rf-phone[data-moving] { cursor: default; touch-action: auto; user-select: auto; }
+  .rf-call .rf-phone-half .rf-photo { height: 100%; }
+  .rf-call-face { display: grid; height: 100%; padding: 1rem; }
+  .rf-call-face ul { display: grid; gap: 0.5rem; }
+  .rf-call-face a { display: flex; align-items: center; height: 100%; min-height: 3.25rem; padding: 0 1.125rem; border-radius: 1rem; background: rgb(255 255 255 / 0.09); font-weight: 600; font-size: 1.125rem; }
+  .rf-call-face a:hover { background: rgb(255 255 255 / 0.18); }
+  .rf-call-face a:focus-visible { border-radius: 1rem; }
+  .rf-call-lock { display: flex; flex-direction: column; padding-inline: 0.75rem; background: linear-gradient(rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.1) 45%, rgb(0 0 0 / 0.1) 60%, rgb(0 0 0 / 0.75)); }
+  .rf-call-slide { position: relative; display: grid; place-items: center; height: 4rem; margin-top: auto; padding-left: 3rem; border-radius: 999px; background: rgb(20 20 20 / 0.82); font-weight: 500; }
+  .rf-call-slide > span { white-space: nowrap; font-size: clamp(0.75rem, 7.5cqw, 1rem); opacity: calc(1 - var(--slide, 0) * 1.6); }
+  .rf-call-slide > button { position: absolute; left: 4px; top: 4px; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 999px; background: var(--rf-paper); color: var(--rf-ink); cursor: grab; touch-action: pan-y; transform: translateX(calc(var(--slide, 0) * (100cqw - 3.5rem - 8px))); }
+  .rf-call-slide { container-type: inline-size; }
+  .rf-call-slide > button:active { cursor: grabbing; }
+  .rf-call-slide > button:focus-visible { border-radius: 999px; }
+  @media (width >= 48rem) { .rf-call .rf-phone { --h: min(30rem, 66svh, 60vw); } }
+  @media (width >= 64rem) { .rf-call .rf-phone { --h: min(28rem, max(66svh, 24rem), 32vw); } }
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .rf-call .rf-phone { --v: 0; }
+    .rf-call .rf-phone:not([data-open]) .rf-call-slide > button { animation: rf-ring 1.8s ease-out infinite; }
+    html[data-still] .rf-call .rf-phone { --v: 1; }
+  }
+  @keyframes rf-ring { from { box-shadow: 0 0 0 0 rgb(255 255 255 / 0.45); } 70%, to { box-shadow: 0 0 0 1.1rem rgb(255 255 255 / 0); } }
+  .rf-call-name { margin-top: 0.25rem; font-size: 1.25rem; font-weight: 600; }
+  .rf-call-hang { display: inline-flex; align-items: center; min-height: var(--rf-target); margin-top: 1rem; }
+}

@@ -1,0 +1,57 @@
+/*
+ * Refracta tokens: the one file of values. Everything else reads from here, shaders included.
+ * Change a value here, or override it on any element to restyle just that part of the page.
+ */
+:root {
+  /* Surfaces and text */
+  --rf-paper: #ffffff;
+  --rf-ink: #000000;
+  --rf-gray-100: #f5f5f5;
+  --rf-gray-200: #dedede;
+  --rf-gray-400: #a3a3a3;
+  --rf-gray-600: #636363;
+  --rf-gray-900: #1a1a1a;
+  --rf-night: #000000;
+
+  /* Light. Accent also marks focus and active states; glow and shine are reflections only, never text on paper. */
+  --rf-accent: #2345e0;
+  --rf-glow: #ff9dc5;
+  --rf-shine: #fbf0ee;
+
+  /* Type */
+  --rf-font-sans: "Bricolage Grotesque", system-ui, sans-serif;
+  --rf-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --rf-text-hero: clamp(2.75rem, 1.2rem + 6.8vw, 8rem);
+  --rf-text-title: clamp(2rem, 1.35rem + 2.9vw, 4.25rem);
+  --rf-text-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.75rem);
+
+  /* Space and shape */
+  --rf-gutter: clamp(1.25rem, 5vw, 6rem);
+  --rf-section: clamp(5.5rem, 12vw, 12rem);
+  --rf-radius-card: 1.75rem;
+  --rf-radius-photo: 1rem;
+  --rf-target: 2.75rem;
+
+  /* Glass. The tints keep 4.5:1 over any background, from white to black: re-measure if you lower them. */
+  --rf-glass-blur: 16px;
+  --rf-glass-saturate: 1.5;
+  --rf-glass-tint-light: rgb(255 255 255 / 0.72);
+  --rf-glass-tint-dark: rgb(0 0 0 / 0.66);
+  --rf-glass-edge-light: rgb(255 255 255 / 0.9);
+  --rf-glass-edge-dark: rgb(255 255 255 / 0.28);
+  --rf-frost-tint: rgb(255 255 255 / 0.07);
+  --rf-frost-blur: 18px;
+  /* Refracted glass needs less blur, or the bending cannot be seen. */
+  --rf-liquid-blur: 9px;
+  --rf-liquid-tint-light: rgb(255 255 255 / 0.7);
+  --rf-liquid-tint-dark: rgb(0 0 0 / 0.62);
+
+  /* Motion. A critically damped spring as a CSS curve: no bounce. */
+  --rf-spring: linear(0, 0.2, 0.47, 0.68, 0.82, 0.9, 0.95, 0.98, 1);
+  --rf-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --rf-swing: cubic-bezier(0.45, 0, 0.15, 1);
+  --rf-press: 120ms;
+  --rf-quick: 250ms;
+  --rf-settle: 360ms;
+  --rf-travel: 420ms;
+}

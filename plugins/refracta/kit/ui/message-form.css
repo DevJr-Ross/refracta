@@ -1,0 +1,32 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .rf-mail { position: fixed; inset: 0; width: min(100vw, 40rem); max-width: none; height: fit-content; max-height: 100dvh; margin: auto; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; border-radius: 1.75rem; background: var(--rf-gray-900); color: var(--rf-paper); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12), 0 40px 120px rgb(0 0 0 / 0.6); }
+  .rf-mail[open] { animation: rf-mail-in 280ms ease-out; }
+  .rf-mail-panel { position: relative; display: flex; flex-direction: column; min-height: 100%; border-radius: 1.75rem; overflow: hidden; background: var(--rf-gray-900); }
+  .rf-mail-wave { pointer-events: none; position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; }
+  @media (width < 48rem) { .rf-mail { width: 100vw; height: 100dvh; } .rf-mail, .rf-mail-panel { border-radius: 0; } .rf-mail-panel { min-height: 100dvh; } }
+  .rf-mail-form { display: flex; flex: 1; flex-direction: column; }
+  .rf-mail-head { display: flex; align-items: center; justify-content: space-between; padding: 0.625rem 0.75rem 0.625rem 1.5rem; }
+  .rf-mail-row { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: center; gap: 0 0.5rem; min-height: 3.25rem; margin-inline: 1.5rem; border-bottom: 1px solid rgb(255 255 255 / 0.12); }
+  .rf-mail-row > :is(label, span:first-child) { color: var(--rf-gray-400); }
+  .rf-mail-row input { width: 100%; min-height: 2.75rem; padding-inline: 0.25rem; font-size: 1rem; }
+  .rf-mail :is(input, textarea)::placeholder { color: var(--rf-gray-400); opacity: 1; }
+  .rf-mail-to { display: inline-flex; width: fit-content; max-width: 100%; padding: 0.25rem 0.75rem; border-radius: 999px; background: rgb(255 255 255 / 0.1); font-weight: 500; }
+  .rf-mail-body { display: flex; flex: 1; flex-direction: column; padding: 1rem 1.5rem; }
+  .rf-mail-body textarea { flex: 1; width: 100%; min-height: 11rem; padding: 0.25rem; font-size: 1.0625rem; line-height: 1.6; resize: none; }
+  .rf-mail :is(input, textarea):focus-visible { outline: none; box-shadow: 0 0 0 2px var(--rf-paper); border-radius: 0.5rem; }
+  .rf-mail-foot { display: grid; gap: 1rem; margin-top: auto; padding: 0 1.5rem max(1.5rem, env(safe-area-inset-bottom)); }
+  .rf-mail-row > .rf-mail-problem { grid-column: 2; padding: 0 0.25rem 0.5rem; }
+  .rf-mail-sent { display: grid; flex: 1; gap: 1rem; place-content: center; justify-items: center; padding: 1.5rem; text-align: center; }
+  .rf-mail-check { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 999px; background: var(--rf-accent); }
+  .rf-mail-check svg { width: 2rem; height: 2rem; }
+  .rf-mail::backdrop { background: rgb(0 0 0 / 0.6); }
+  .rf-mail h2 { font-size: 1rem; font-weight: 600; }
+  .rf-mail-close { display: grid; place-items: center; width: var(--rf-target); height: var(--rf-target); border-radius: 999px; }
+  .rf-mail-problem { font-weight: 600; }
+  .rf-mail-foot > .rf-button { width: 100%; }
+  .rf-mail-to { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rf-mail-sent > p { display: grid; outline: none; box-shadow: none; }
+  .rf-mail-sent strong { font-size: 1.75rem; line-height: 1.2; font-weight: 600; }
+  @keyframes rf-mail-in { from { opacity: 0; transform: scale(0.97); } }
+}

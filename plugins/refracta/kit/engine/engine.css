@@ -1,0 +1,10 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .rf-stage { position: relative; overflow: hidden; width: 100%; height: 100%; }
+  .rf-stage-poster, .rf-stage-surface { position: absolute; inset: 0; }
+  .rf-stage-surface { opacity: 0; transition: opacity 500ms; }
+  .rf-stage[data-drawn] > .rf-stage-surface { opacity: 1; }
+  .rf-stage[data-drawn] > .rf-stage-poster { opacity: 0; transition: opacity 500ms; }
+  .rf-stage-canvas { display: block; width: 100%; height: 100%; }
+  .rf-toggle { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-width: 2.75rem; min-height: 2.75rem; border-radius: 999px; }
+}

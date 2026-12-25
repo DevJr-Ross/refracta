@@ -1,0 +1,9 @@
+/*
+ * Page to page: give the card's picture and the picture on the next page the same view-transition-name
+ * and it travels between them. Where it is not supported, the page simply changes.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+::view-transition-group(*) { animation-duration: var(--rf-travel); animation-timing-function: var(--rf-out); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 260ms; }

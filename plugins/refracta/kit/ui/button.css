@@ -1,0 +1,19 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .rf-button {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0 1.625rem;
+    border: 1px solid var(--rf-ink); border-radius: 999px; font-weight: 500; transition: scale var(--rf-press) ease-out;
+  }
+  /* Answers on press, not on release. */
+  .rf-button:active { scale: 0.97; }
+  .rf-button[data-kind="solid"] { background: var(--rf-ink); color: var(--rf-paper); }
+  .rf-button[data-kind="paper"] { background: var(--rf-paper); border-color: var(--rf-paper); color: var(--rf-ink); }
+  .rf-dark .rf-button[data-kind="line"] { border-color: var(--rf-gray-400); }
+  .rf-glass > .rf-button { border-color: transparent; background: none; color: inherit; }
+  .rf-chip { min-height: var(--rf-target); padding: 0 1.125rem; border: 1px solid var(--rf-gray-400); border-radius: 999px; transition: scale var(--rf-press) ease-out; }
+  .rf-chip:active { scale: 0.96; }
+  .rf-chip[aria-pressed="true"] { background: var(--rf-ink); border-color: var(--rf-ink); color: var(--rf-paper); }
+  .rf-dark .rf-chip { border-color: var(--rf-gray-600); background: rgb(0 0 0 / 0.5); }
+  .rf-dark .rf-chip[aria-pressed="true"] { background: var(--rf-paper); border-color: var(--rf-paper); color: var(--rf-ink); }
+  .rf-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+}

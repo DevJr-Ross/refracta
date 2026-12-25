@@ -1,0 +1,5 @@
+@layer theme, base, components, utilities;
+@layer components {
+  .rf-reveal-line-mask { padding-bottom: 0.2em; margin-bottom: -0.2em; }
+}
+@media print { .rf-reveal-line { transform: none !important; } }
