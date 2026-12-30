@@ -1,8 +1,10 @@
 # Refracta
 
-A design system of glass, motion and light for the web, packaged as ten skills for Claude Code and a kit of working code. It covers glass, glassmorphism and liquid glass, and every effect has a finished version for browsers that cannot run it.
+Point Claude at a website or app and get a plan to turn it into a modern glass layout, or create a new one from nothing. Refracta is a design system of glass, motion and light for the web, packaged as ten skills for Claude Code and a kit of working code. It covers glass, glassmorphism and liquid glass, and every effect has a finished version for browsers that cannot run it.
 
-It is a starting point, not a cage. At the beginning of each project Claude asks what to keep, adjust or replace in every area, writes the answers in `refracta.project.md`, and follows them.
+It works in four steps: **look** at what exists, **propose** a direction and a plan zone by zone, **build** after you approve, and **check** the result against the start.
+
+It is a starting point, not a cage. You can take the recommendations as they are, or decide what to keep, adjust or replace in every area. The decisions stay in `refracta.project.md`.
 
 ## Install in Claude Code
 
@@ -13,7 +15,9 @@ claude plugin install refracta@refracta
 
 Then open a project and write:
 
-> Use Refracta to start this project.
+> Use Refracta to turn this app into a modern glass layout.
+
+> Use Refracta to create a landing page for my studio.
 
 or call `/refracta:refracta-start`. From a local copy, give the folder instead: `claude plugin marketplace add "path/to/refracta"`. To try it in one session without installing: `claude --plugin-dir "path/to/refracta/plugins/refracta"`.
 
@@ -53,7 +57,7 @@ In PowerShell, set the variable first with `$env:GPU = 1`.
 
 | Skill | For |
 |---|---|
-| `refracta-start` | Questions, scope and decisions at the start of a project |
+| `refracta-start` | Analyses what exists, proposes the direction and the plan, records the decisions |
 | `refracta-foundations` | Colour, type, space, contrast |
 | `refracta-glass` | Glass, glassmorphism, liquid glass |
 | `refracta-ui` | Navigation, buttons, dialogs, notices, forms, quotes |

@@ -5,6 +5,7 @@ Glass, motion and light for the web. Each area has its own document and its own 
 | Area | Document | Skill | Code |
 |---|---|---|---|
 | Principles | [principles.md](principles.md) | `refracta-start` | |
+| Whole screens | [composition.md](composition.md) | `refracta-start` | `glass/glass.css` (`rf-scene`) |
 | Colour | [color.md](color.md) | `refracta-foundations` | `styles/tokens.css` |
 | Type, space, shape | [type-and-space.md](type-and-space.md) | `refracta-foundations` | `styles/tokens.css`, `styles/base.css` |
 | Glass | [glass.md](glass.md) | `refracta-glass` | `glass/` |

@@ -29,6 +29,10 @@ Specs: `${CLAUDE_PLUGIN_ROOT}/design-system/color.md` and `type-and-space.md`.
 
 Tokens cascade: set them on one section to give only that section another light. Shaders read them where their canvas sits.
 
+## In an existing project
+
+Map the project's own variables to the `--rf-*` tokens instead of renaming them. Do not add a second set of colours or fonts next to the one that is there.
+
 ## Build the page in plain HTML first
 
 Headings, text, links and pictures, in order, with real content. It must read well with JavaScript off. Only then move to glass and motion.

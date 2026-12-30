@@ -18,6 +18,10 @@ Read `refracta.project.md` for the targets. Specs: `${CLAUDE_PLUGIN_ROOT}/design
 | Input | Mouse, touch, keyboard only |
 | Scripts | JavaScript off |
 
+## An interface that was transformed
+
+Compare with the "before" in `refracta.project.md`: take the same pictures at the same widths, repeat the same checks, and go through the list of things that had to keep working. If a task takes more steps than before, the new look is not finished.
+
 ## Contrast over glass
 
 Tools that read CSS cannot see through glass. Measure pixels: hide the text fill, take a screenshot of its box, compare the text colour with the worst pixel. `demo/tests/contrast.ts` does it. Repeat at several scroll positions, because the background moves.

@@ -49,6 +49,18 @@
     .rf-glass[data-refraction][data-tone="dark"] { --glass-tint: var(--rf-liquid-tint-dark); }
   }
 
+  /* Light for the glass to bend. On <body> or a wrapper; the contents scroll over it. Tune with the three light tokens. */
+  .rf-scene { position: relative; isolation: isolate; background: var(--rf-night); color: var(--rf-paper); }
+  .rf-scene::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(70vmax 45vmax at 10% -8%, color-mix(in srgb, var(--rf-accent) 52%, transparent), transparent 70%),
+      radial-gradient(55vmax 42vmax at 100% 22%, color-mix(in srgb, var(--rf-glow) 20%, transparent), transparent 70%),
+      radial-gradient(60vmax 40vmax at 45% 112%, color-mix(in srgb, var(--rf-accent) 30%, transparent), transparent 70%);
+  }
+  .rf-scene[data-tone="light"] { background: var(--rf-paper); color: var(--rf-ink); }
+  .rf-scene[data-tone="light"]::before { opacity: 0.55; }
+
   /* People who asked for less transparency, or more contrast, get the solid. */
   @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
     .rf-glass.rf-glass { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 0 0 1px currentColor; }

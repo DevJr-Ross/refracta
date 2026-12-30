@@ -18,6 +18,8 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/add.mjs" nav button sheet toast message-form
 - Something to read or look at closely opens in `Sheet`. A yes or no does not need one.
 - A failure uses `Toast` and stays. A success that is already visible needs no notice.
 
+- Tables, charts and form fields stay on a nearly opaque surface. See `${CLAUDE_PLUGIN_ROOT}/design-system/composition.md`.
+
 ## Forms
 
 - Validate in the browser with `checkMessage`, and again on the server with the same function.

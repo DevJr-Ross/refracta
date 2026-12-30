@@ -13,6 +13,23 @@ The Refracta skills follow this file over their own defaults. Unknown things say
 - Devices and browsers:
 - Performance limits:
 
+## Today
+
+Only for an interface that already exists.
+
+- Pictures and numbers from before:
+- What works and stays:
+- Problems, worst first:
+- Must keep working:
+
+## Direction
+
+One sentence, plus where the light comes from and what is the protagonist.
+
+| Zone | Today | New | Material | Why |
+|---|---|---|---|---|
+| | | | | |
+
 ## Scope
 
 - In:

@@ -12,7 +12,9 @@ Read `refracta.project.md` first. If it is missing, use `refracta-start`. Spec: 
 - A control or navigation over changing content: **glass**. Read [references/glass.md](references/glass.md).
 - A card over a dark, colourful or luminous background: **glassmorphism**. Read [references/glassmorphism.md](references/glassmorphism.md).
 - One pane whose edge bends the page, or a group of cards that melt: **liquid glass**. Read [references/liquid-glass.md](references/liquid-glass.md).
-- Nothing behind it but a flat colour: no glass. Use a solid.
+- Nothing behind it but a flat colour: give it light first with `rf-scene` on the page, or use a solid. Glass over a flat colour is a grey box.
+
+For a whole screen, read `${CLAUDE_PLUGIN_ROOT}/design-system/composition.md` first: it says which zones get glass and which stay solid.
 
 Plain HTML and CSS projects use `glass/glass.css` with `styles/tokens.css` and the class `rf-glass`. No JavaScript is needed for glass and glassmorphism.
 
