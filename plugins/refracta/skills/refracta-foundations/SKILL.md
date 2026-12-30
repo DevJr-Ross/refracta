@@ -37,5 +37,5 @@ Headings, text, links and pictures, in order, with real content. It must read we
 
 - Accent on paper and on night: 3:1 for focus and controls, 4.5:1 if used for text.
 - `glow` and `shine` never carry text on paper.
-- Muted text at 4.5:1 on both surfaces.
+- Muted text at 4.5:1 on paper and on night. On glass it can fail: use `gray-900` or `gray-200` there.
 - Pages at 360, 768, 1280 and 1920 px without sideways scroll.

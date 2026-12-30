@@ -15,7 +15,7 @@
 - `accent`, `glow` and `shine` are **light**. The shaders read them from CSS when an effect starts, so changing the token recolours the liquid glass, globe background, film, rows and bars.
 - `glow` (1.9:1) and `shine` (1.1:1) cannot carry text or controls on paper.
 - The default accent has 7.0:1 on white but only 2.999:1 on black, under the 3:1 a focus ring needs. That is why focus uses two rings, paper inside and accent outside. Keep both rings unless your accent passes 3:1 on every surface.
-- Grey text: `gray-600` on paper, `gray-400` on night. Use the `.rf-muted` class and it switches by itself inside `.rf-dark`.
+- Grey text: `gray-600` on paper, `gray-400` on night. Use the `.rf-muted` class and it switches by itself inside `.rf-dark`. These greys are for solid surfaces: for glass, see [glass](glass.md).
 
 ## Changing the palette
 

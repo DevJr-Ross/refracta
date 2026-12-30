@@ -32,7 +32,7 @@
   --rf-radius-photo: 1rem;
   --rf-target: 2.75rem;
 
-  /* Glass. The tints keep 4.5:1 over any background, from white to black: re-measure if you lower them. */
+  /* Glass. The tints keep 4.5:1 for ink and paper text over any background, not for greys. Re-measure if you lower them. */
   --rf-glass-blur: 16px;
   --rf-glass-saturate: 1.5;
   --rf-glass-tint-light: rgb(255 255 255 / 0.72);

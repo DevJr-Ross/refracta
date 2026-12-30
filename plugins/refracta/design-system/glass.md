@@ -21,7 +21,8 @@ One material with three depths. All are built in layers, so each browser stops a
 
 ## Limits worth keeping
 
-- The default glass tints keep 4.5:1 over any background from white to black. If you lower them, measure again with the text over your worst background.
+- The default tints of glass and liquid glass keep 4.5:1 over any background, from white to black, **for `ink` and `paper` text only**. If you lower them, measure again with the text over your worst background.
+- Muted grey does not pass everywhere: in the worst case `gray-600` has 3.0:1 on light glass and `gray-400` has 2.8:1 on dark glass, and less on liquid glass. For secondary text on glass use `gray-900` on light and `gray-200` on dark.
 - `frost` is clearer and does **not** promise that. Use it over backgrounds you control.
 - Never put glass on glass: blur of blur turns grey. A button inside glass is transparent.
 - Do not blur where there is nothing to blur. Over a flat colour use the tint and the edge only.
