@@ -4,7 +4,7 @@
   /* Works with or without Tailwind's reset. Zero specificity: anything you write wins. */
   :where([class*="rf-"], [class*="rf-"] *, [class*="rf-"]::before, [class*="rf-"]::after) { box-sizing: border-box; }
   :where(button[class*="rf-"], [class*="rf-"] button) { border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-  :where(a[class*="rf-"]) { color: inherit; text-decoration: none; }
+  :where(a[class*="rf-"], .rf-pill-panel a, .rf-call-face a) { color: inherit; text-decoration: none; }
   :where(ul, ol):where([class*="rf-"], [class*="rf-"] *) { list-style: none; margin: 0; padding: 0; }
   :where([class*="rf-"]) :where(p, h2, h3, figure, blockquote, dl, dd) { margin: 0; }
   :where([class*="rf-"]) :where(img, picture, video, canvas) { display: block; max-width: 100%; }

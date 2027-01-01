@@ -2,6 +2,9 @@ import { assignTurns, type Candidate, type Turn } from "./arbiter";
 import { detect } from "./detect";
 import { below, effectiveLevel, lowest, parseForced, type Capabilities, type Level } from "./level";
 
+// Bundlers replace this at build time. Declared here so that projects without Node types compile.
+declare const process: { readonly env: { readonly NODE_ENV?: string } };
+
 export interface GraphicsState {
   readonly level: Level;
   readonly detected: boolean;

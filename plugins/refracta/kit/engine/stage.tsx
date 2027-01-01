@@ -9,6 +9,9 @@ import type { Turn } from "./arbiter";
 import { requestWhenNear, useGraphics } from "./provider";
 import "./engine.css";
 
+// Bundlers replace this at build time. Declared here so that projects without Node types compile.
+declare const process: { readonly env: { readonly NODE_ENV?: string } };
+
 interface Props {
   /** Level C: always underneath, never dependent on the canvas. */
   readonly poster: ReactNode;
